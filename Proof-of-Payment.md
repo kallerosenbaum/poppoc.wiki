@@ -90,7 +90,7 @@ The first two issues are the same as for traditional bitcoin payments. They coul
 
 * Figure out how to make use of, and extend, BIP0070 for the purpose of PoPs
 * Define an extension for BIP0021 to support PoP requests (something along the lines of BIP0072)
-* Implement a proof-of-concept
+* Implement a proof-of-concept ([done](http://www.rosenbaum.se:8080))
 * Possibly propose BIPs for the different parts.
 
 # Contact me
@@ -99,4 +99,4 @@ I would highly appreciate your feedback on any of the following channels:
 
 * Twitter: @kallerosenbaum
 * Email: kalle@rosenbaum.se
-* Bitcion: 1P1TQZmJ9C2o8ywG7afEKQmgAnoKPEjhu5
+* Bitcoin: 1P1TQZmJ9C2o8ywG7afEKQmgAnoKPEjhu5
