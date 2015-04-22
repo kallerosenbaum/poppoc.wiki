@@ -1,6 +1,6 @@
 # Background
 
-I've been thinking about how a person can prove that she has made a payment. I came up with an idea I call Proof of Payment (PoP) and I would highly appreciate your comments. Has something like this been discussed somewhere before?
+I've been thinking about how a person can prove that she has made a payment. I came up with an idea I call Proof of Payment (PoP) and I would highly appreciate your comments. Please contact me using the contact details at the end of this page.
 
 ## Use cases
 
@@ -22,6 +22,10 @@ Current methods of proving a payment, as I know of:
 
 * BIP0070, The PaymentRequest together with the transactions fulfilling the payment makes some sort of proof. However, it does not meet 1 or 2 and it obviously only meets 3 if the payment is made through BIP0070. Also, there's no standard way to request/provide the proof.
 * Signing messages, chosen by the entity that the proof is provided to, with the private keys used to sign the transaction. This could meet 1 and 2 but probably not 3. This is not standardized either.
+
+# Demo
+
+A demo of this is available at [http://www.rosenbaum.se:8080](http://www.rosenbaum.se:8080). There is one site for prodnet and one site for testnet. Please try it out and tell me what you think. Contact details are at the end of this page.
 
 # Proof of Payment, the data structure
 
@@ -88,3 +92,11 @@ The first two issues are the same as for traditional bitcoin payments. They coul
 * Define an extension for BIP0021 to support PoP requests (something along the lines of BIP0072)
 * Implement a proof-of-concept
 * Possibly propose BIPs for the different parts.
+
+# Contact me
+
+I would highly appreciate your feedback on any of the following channels:
+
+* Twitter: @kallerosenbaum
+* Email: kalle@rosenbaum.se
+* Bitcion: 1P1TQZmJ9C2o8ywG7afEKQmgAnoKPEjhu5
