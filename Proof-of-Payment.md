@@ -97,6 +97,6 @@ The first two issues are the same as for traditional bitcoin payments. They coul
 
 I would highly appreciate your feedback on any of the following channels:
 
-* Twitter: @kallerosenbaum
+* Twitter: [@kallerosenbaum](https://twitter.com/kallerosenbaum)
 * Email: kalle@rosenbaum.se
-* Bitcoin: 1P1TQZmJ9C2o8ywG7afEKQmgAnoKPEjhu5
+* Bitcoin: [1P1TQZmJ9C2o8ywG7afEKQmgAnoKPEjhu5](bitcoin:1P1TQZmJ9C2o8ywG7afEKQmgAnoKPEjhu5)
