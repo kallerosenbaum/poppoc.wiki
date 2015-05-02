@@ -27,3 +27,4 @@ Since the PoP is not supposed to travel the bitcoin network, we don't necessaril
 Maybe the txid will be optional in a future version. To make that transition easier we should put the mandatory nonce before the txid. 
 
 ## Change name?
+The name "Proof of Payment" is both boring and not correct. It's actually a proof that I own enough credentials so that I could have made a certain transaction. Any suggestions here are welcome. Maybe I'll announce a naming competition on Reddit with BTC and glory to the winner.
