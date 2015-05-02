@@ -23,4 +23,7 @@ A wallet creates a transaction T and publishes on the network, the merchant may 
 ## Remove "PoP" literal from output
 Since the PoP is not supposed to travel the bitcoin network, we don't necessarily need to identify it with the "PoP" literal. If the server expects a PoP it will treat incoming data as PoP. However, I'm not totally sure yet that this is true for all scenarios. Any input here would be greatly appreciated. 
 
+## Swap places between nonce and txid
+Maybe the txid will be optional in a future version. To make that transition easier we should put the mandatory nonce before the txid. 
+
 ## Change name?
