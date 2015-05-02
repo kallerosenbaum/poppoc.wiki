@@ -18,8 +18,9 @@ Another approach (as suggested by Magnus Andersson on the Linköping Bitcoin Mee
 To make PoP extendable, some sort of version attribute is needed. Martin Lie on the dev-list suggested that we put a version attribute right after the PoP literal. To make room for it we reduce the nonce to 4 bytes or reduce the "PoP" literal to 2, 1 or zero bytes. I think versioning is a good thing and I don't think we should reduce the size of the nonce. I think we should consider removing the PoP literal (see below) altogether to make room for a 2 byte version and make the nonce one byte bigger. 
  
 ## Transaction malleability
-A wallet might want to create a PoP for a transaction T that has changed since the wallet created it, meaning that . The server wou
+A wallet creates a transaction T and publishes on the network, the merchant may actually receive another "version" of the transaction, T', due to a malleability attack. If the wallet creates a PoP for T, and tries to use it to access the merchants' services it won't work, because the merchant want proof for T', not T. This can be avoided by the wallet by listening on incoming transactions and in case T' comes in, it will replace T with T' in its database. Otherwise there's not much we can do about this.
 
 ## Remove "PoP" literal from output
-Harder to identify the PoP as a PoP
+Since the PoP is not supposed to travel the bitcoin network, we don't necessarily need to identify it with the "PoP" literal. If the server expects a PoP it will treat incoming data as PoP. However, I'm not totally sure yet that this is true for all scenarios. Any input here would be greatly appreciated. 
+
 ## Change name?
