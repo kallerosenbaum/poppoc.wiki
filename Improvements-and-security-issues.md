@@ -1,8 +1,19 @@
 # Improvements and security issues
+
 ## Keep PoPs out of the blockchain
-If someone takes a PoP and publishes it on the bitcoin network, it could actually end up on the blockchain 
-Add output to self
-Use a non-existing version
+
+### The problem
+If someone takes a PoP and maliciously publishes it on the bitcoin network, it could actually end up on the blockchain. If the proven transaction is on the blockchain, this problem can occur in the case of a reorg. If the proven transaction is 0-conf, then there is an extremely high risk that the PoP ends up on the blockchain. I still want the PoP to be a valid transaction, because it makes creating and validating PoPs simpler. So how can we ensure that PoPs never end up on the blockchain, or don't cause any big harm if they do?
+
+#### Use a non-existing version
+Set the 4 version bytes to a version that don't exist for bitcoin transactions. For example 88888888. 
+This would work as long as the non-existing version is non-existing. A solution like this would require transaction validation code and Transaction generating code to change in order to validate PoPs. This may not be a problem but it sure causes friction in adoption.
+
+#### Add output to self
+Another approach would be that the wallet add another output to an address of choice and put all value to that output, thus giving nothing to miners or the OP_RETURN output. 
+* The incentives for miners to include the PoP would be less that the incentives to include the proven transaction. This is because of the 0 fee of the PoP. The proven transaction may also have 0 fee, in which case the incentives are equal. Even then, the proven transaction have probably reached the network first, and would be included first because of that.
+* Even if the PoP ends up on the blockchain the value would be transferred to the wallet again. No harm done, apart from a slight  when you discover that your funds were transferred to your own wallet instead of the merchant.
+
 ## Versioning
 ## Remove "PoP" literal from output
 Harder to identify the PoP as a PoP
