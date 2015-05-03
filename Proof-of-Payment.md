@@ -39,7 +39,7 @@ A proof of payment for a transaction T, PoP(T), is used to prove that one has ow
 | `<txid>`  | `32`     | The transaction to Prove           |
 | `<nonce>` | `5`      | Unsigned integer                   |
 
-There is also exactly one output chosen by the wallet creating the PoP. That outputs' value must sum up to the value of all inputs. This output is typically a payment to the wallet itself, much like change in a bitcoin transaction. Without this output, an attacker could, if T isn't on the blockchain yet, relay the PoP on the bitcoin network effectively giving all the input value to miners.
+There is also exactly one output chosen by the wallet creating the PoP. That outputs' value must sum up to the total value of all inputs. This output is typically a payment to the wallet itself, much like change in a bitcoin transaction. Without this output, an attacker could, if T isn't on the blockchain yet, relay the PoP on the bitcoin network, effectively giving all the input value to miners.
 
 An illustration of the PoP data structure is shown below
 
