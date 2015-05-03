@@ -1,30 +1,84 @@
 # Improvements and security issues
 
-## Keep PoPs out of the blockchain
+## Keep PoPs out of the blockchain (done)
 
 ### The problem
-If someone takes a PoP and maliciously publishes it on the bitcoin network, it could actually end up on the blockchain. If the proven transaction is on the blockchain, this problem can occur in the case of a reorg. If the proven transaction is 0-conf, then there is an extremely high risk that the PoP ends up on the blockchain. I still want the PoP to be a valid transaction, because it makes creating and validating PoPs simpler. So how can we ensure that PoPs never end up on the blockchain, or don't cause any big harm if they do?
 
-#### Use a non-existing version
-Set the 4 version bytes to a version that don't exist for bitcoin transactions. For example 88888888. 
-This would work as long as the non-existing version is non-existing. A solution like this would require transaction validation code and Transaction generating code to change in order to validate PoPs. This may not be a problem but it sure causes friction in adoption.
+If someone takes a PoP and maliciously publishes it on the bitcoin
+network, it could actually end up on the blockchain. If the proven
+transaction is on the blockchain, this problem can occur in the case
+of a reorg. If the proven transaction is 0-conf, then there is an
+extremely high risk that the PoP ends up on the blockchain. I still
+want the PoP to be a valid transaction, because it makes creating and
+validating PoPs simpler. So how can we ensure that PoPs never end up
+on the blockchain, or don't cause any big harm if they do?
 
-#### Add output to self
-Another approach (as suggested by Magnus Andersson on the Linköping Bitcoin Meetup) would be that the wallet add another output to an address of choice and put all value to that output, thus giving nothing to miners or the OP_RETURN output. 
-* The incentives for miners to include the PoP would be less that the incentives to include the proven transaction. This is because of the 0 fee of the PoP. The proven transaction may also have 0 fee, in which case the incentives are equal. Even then, the proven transaction have probably reached the network first, and would be included first because of that.
-* Even if the PoP ends up on the blockchain the value would be transferred to the wallet again. No harm done, apart from a slight  when you discover that your funds were transferred to your own wallet instead of the merchant.
+#### Use a non-existing version (ditched)
+
+Set the 4 version bytes to a version that don't exist for bitcoin
+transactions. For example 88888888. This would work as long as the
+non-existing version is non-existing. A solution like this would
+require transaction validation code and Transaction generating code to
+change in order to validate PoPs. This may not be a problem but it
+sure causes friction in adoption.
+
+#### Add output to self (added to spec)
+
+Another approach (as suggested by Magnus Andersson on the Linköping
+Bitcoin Meetup) would be that the wallet add another output to an
+address of choice and put all value to that output, thus giving
+nothing to miners or the OP_RETURN output.
+
+* The incentives for miners to include the PoP would be less that the
+  incentives to include the proven transaction. This is because of the
+  0 fee of the PoP. The proven transaction may also have 0 fee, in
+  which case the incentives are equal. Even then, the proven
+  transaction have probably reached the network first, and would be
+  included first because of that.
+* Even if the PoP ends up on the blockchain the value would be
+  transferred to the wallet again. No harm done, apart from a slight
+  when you discover that your funds were transferred to your own
+  wallet instead of the merchant.
 
 ## Versioning
-To make PoP extendable, some sort of version attribute is needed. Martin Lie on the dev-list suggested that we put a version attribute right after the PoP literal. To make room for it we reduce the nonce to 4 bytes or reduce the "PoP" literal to 2, 1 or zero bytes. I think versioning is a good thing and I don't think we should reduce the size of the nonce. I think we should consider removing the PoP literal (see below) altogether to make room for a 2 byte version and make the nonce one byte bigger. 
+
+To make PoP extendable, some sort of version attribute is
+needed. Martin Lie on the dev-list suggested that we put a version
+attribute right after the PoP literal. To make room for it we reduce
+the nonce to 4 bytes or reduce the "PoP" literal to 2, 1 or zero
+bytes. I think versioning is a good thing and I don't think we should
+reduce the size of the nonce. I think we should consider removing the
+PoP literal (see below) altogether to make room for a 2 byte version
+and make the nonce one byte bigger.
  
 ## Transaction malleability
-A wallet creates a transaction T and publishes on the network, the merchant may actually receive another "version" of the transaction, T', due to a malleability attack. If the wallet creates a PoP for T, and tries to use it to access the merchants' services it won't work, because the merchant want proof for T', not T. This can be avoided by the wallet by listening on incoming transactions and in case T' comes in, it will replace T with T' in its database. Otherwise there's not much we can do about this.
+
+A wallet creates a transaction T and publishes on the network, the
+merchant may actually receive another "version" of the transaction,
+T', due to a malleability attack. If the wallet creates a PoP for T,
+and tries to use it to access the merchants' services it won't work,
+because the merchant want proof for T', not T. This can be avoided by
+the wallet by listening on incoming transactions and in case T' comes
+in, it will replace T with T' in its database. Otherwise there's not
+much we can do about this.
 
 ## Remove "PoP" literal from output
-Since the PoP is not supposed to travel the bitcoin network, we don't necessarily need to identify it with the "PoP" literal. If the server expects a PoP it will treat incoming data as PoP. However, I'm not totally sure yet that this is true for all scenarios. Any input here would be greatly appreciated. 
+
+Since the PoP is not supposed to travel the bitcoin network, we don't
+necessarily need to identify it with the "PoP" literal. If the server
+expects a PoP it will treat incoming data as PoP. However, I'm not
+totally sure yet that this is true for all scenarios. Any input here
+would be greatly appreciated.
 
 ## Swap places between nonce and txid
-Maybe the txid will be optional in a future version. To make that transition easier we should put the mandatory nonce before the txid. 
+
+Maybe the txid will be optional in a future version. To make that
+transition easier we should put the mandatory nonce before the txid.
 
 ## Change name?
-The name "Proof of Payment" is both boring and not correct. It's actually a proof that I own enough credentials so that I could have made a certain transaction. Any suggestions here are welcome. Maybe I'll announce a naming competition on Reddit with BTC and glory to the winner.
+
+The name "Proof of Payment" is both boring and not correct. It's
+actually a proof that I own enough credentials so that I could have
+made a certain transaction. Any suggestions here are welcome. Maybe
+I'll announce a naming competition on Reddit with BTC and glory to the
+winner.
