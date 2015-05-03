@@ -63,7 +63,7 @@ called the "PoP output":
         
 | Field       | Size [B] | Description              |
 |-------------|----------|--------------------------|
-| `<version>' | `2`      | Version, currently ?     | <? filled in later>
+| `<version>` | `2`      | Version, currently ?     | <? filled in later>
 | `<txid>`    | `32`     | The transaction to Prove |
 | `<nonce>`   | `6`      | Unsigned integer         |
 
