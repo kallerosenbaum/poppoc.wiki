@@ -54,7 +54,8 @@ tell me what you think. Contact details are at the end of this page.
 A proof of payment for a transaction T, PoP(T), is used to prove that
 one has ownership of the credentials needed to unlock all the inputs
 of T. It has the exact same structure as a bitcoin transaction with
-the same inputs as T and with one OP_RETURN output with 0 value:
+the same inputs as T and with one OP_RETURN output with 0 value,
+called the "PoP output":
 
 `OP_RETURN PoP <txid> <nonce>`
         
@@ -65,11 +66,12 @@ the same inputs as T and with one OP_RETURN output with 0 value:
 | `<nonce>` | `5`      | Unsigned integer                   |
 
 There is also exactly one output chosen by the wallet creating the
-PoP. That outputs' value must sum up to the total value of all
-inputs. This output is typically a payment to the wallet itself, much
-like change in a bitcoin transaction. Without this output, an attacker
-could, if T isn't on the blockchain yet, relay the PoP on the bitcoin
-network, effectively giving all the input value to miners.
+PoP, called the "change output". That outputs' value must sum up to
+the total value of all inputs. This output is typically a payment to
+the wallet itself, much like change in a bitcoin transaction. Without
+this output, an attacker could, if T isn't on the blockchain yet,
+relay the PoP on the bitcoin network, effectively giving all the input
+value to miners.
 
 An illustration of the PoP data structure is shown below
 
@@ -150,13 +152,13 @@ The server needs to validate the PoP and reply with “valid” or
 1. Check that the change output exists and that its value is the sum
    of the value of all the inputs.
 1. Check that the nonce is the same as the one you requested.
-1. Check that the txid in the output is the transaction you actually
-   want proof for. If you don’t know what transaction you want proof
-   for, check that the transaction actually pays for the
+1. Check that the txid in the PoP output is the transaction you
+   actually want proof for. If you don’t know what transaction you
+   want proof for, check that the transaction actually pays for the
    product/service you deliver (in the video rental case, find the
    transaction among all payments for that specific video).
 1. Check that the inputs of the PoP are exactly the same as in
-   transaction T.
+   transaction T, and in the same order.
 1. Check the signatures of all the inputs, as would be done on a
    normal transaction.
 1. If the signatures are valid, the PoP is valid.
