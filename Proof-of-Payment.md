@@ -61,11 +61,11 @@ called the "PoP output":
 
 `OP_RETURN <version> <txid> <nonce>`
         
-| Field      | Size [B] | Description              |
-|------------|----------|--------------------------|
-| `<version> | `2`      | Version, currently ?     | <? filled in later>
-| `<txid>`   | `32`     | The transaction to Prove |
-| `<nonce>`  | `6`      | Unsigned integer         |
+| Field       | Size [B] | Description              |
+|-------------|----------|--------------------------|
+| `<version>' | `2`      | Version, currently ?     | <? filled in later>
+| `<txid>`    | `32`     | The transaction to Prove |
+| `<nonce>`   | `6`      | Unsigned integer         |
 
 There is also exactly one output, chosen by the wallet creating the
 PoP, called the "change output". That outputs' value must sum up to
