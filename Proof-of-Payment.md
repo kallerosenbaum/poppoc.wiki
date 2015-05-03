@@ -29,7 +29,7 @@ A demo of this is available at [http://www.rosenbaum.se:8080](http://www.rosenba
 
 # Proof of Payment, the data structure
 
-A proof of payment for a transaction T, PoP(T), is used to prove that one has ownership of the credentials needed to unlock all the inputs of T. It has the exact same structure as a bitcoin transaction with the same inputs as T and with a single OP_RETURN output:
+A proof of payment for a transaction T, PoP(T), is used to prove that one has ownership of the credentials needed to unlock all the inputs of T. It has the exact same structure as a bitcoin transaction with the same inputs as T and with one OP_RETURN output with 0 value:
 
 `OP_RETURN PoP <txid> <nonce>`
         
@@ -38,6 +38,23 @@ A proof of payment for a transaction T, PoP(T), is used to prove that one has ow
 | `PoP`     | `3`      | Literal identifying this as a PoP  |
 | `<txid>`  | `32`     | The transaction to Prove           |
 | `<nonce>` | `5`      | Unsigned integer                   |
+
+There is also exactly one output chosen by the wallet creating the PoP. That outputs' value must sum up to the value of all inputs. This output is typically a payment to the wallet itself, much like change in a bitcoin transaction. Without this output, an attacker could, if T isn't on the blockchain yet, relay the PoP on the bitcoin network effectively giving all the input value to miners.
+
+An illustration of the PoP data structure is shown below
+
+     T                             PoP(T)                                             
+    +-------------------------+   +-------------------------------------------------+ 
+    |inputs     |    outputs  |   |inputs  | outputs                                | 
+    |           |             |   |        | Script                      Value      | 
+    +-------------------------+   +-------------------------------------------------+ 
+    |input 0    |    output 0 |   |input 0 | OP_RETURN PoP h(T) <nonce>  0          | 
+    |input 1    |    output 1 |   |input 1 | change output               sum(inputs)| 
+    |.          |    .        |   |.       |                                        | 
+    |.          |    .        |   |.       |                                        | 
+    |input n    |    output m |   |input n |                                        | 
+    |           |             |   |        |                                        | 
+    +-------------------------+   +-------------------------------------------------+ 
 
 The PoP is signed using the same signing process that is used for bitcoin transactions. The purpose of the nonce is to make it harder to use a stolen PoP. Once the PoP has reached the destination, that PoP is useless since the destination will generate a new nonce for every PoP.
 
