@@ -43,32 +43,32 @@ There is also exactly one output chosen by the wallet creating the PoP. That out
 
 An illustration of the PoP data structure is shown below
 
-     T                                                
-    +-------------------------+                       
-    |inputs     |    outputs  |                       
-    |           |             |                       
-    +-------------------------+                       
-    |input 0    |    output 0 |                       
-    |input 1    |    output 1 |                       
-    |.          |    .        |                       
-    |.          |    .        |                       
-    |input n    |    output m |                       
-    |           |             |                       
-    +-------------------------+                       
-                                                      
-     PoP(T)                                           
-    +-------------------------------------------------+
-    |inputs  | outputs                                |
-    |        | Value       Script                     |
-    +--------------------- ---------------------------+
-    |input 0 | 0           OP_RETURN PoP h(T) <nonce> |
-    |input 1 | sum(inputs) change                     |
-    |.       |                                        |
-    |.       |                                        |
-    |input n |                                        |
-    |        |                                        |
-    +-------------------------------------------------+
-
+     T                                                
+    +-------------------------+                       
+    |inputs     |    outputs  |                       
+    |           |             |                       
+    +-------------------------+                       
+    |input 0    |    output 0 |                       
+    |input 1    |    output 1 |                       
+    |.          |    .        |                       
+    |.          |    .        |                       
+    |input n    |    output m |                       
+    |           |             |                       
+    +-------------------------+                       
+                                                      
+     PoP(T)                                           
+    +-------------------------------------------------+
+    |inputs  | outputs                                |
+    |        | Value       Script                     |
+    +--------------------- ---------------------------+
+    |input 0 | 0           OP_RETURN PoP h(T) <nonce> |
+    |input 1 | sum(inputs) change                     |
+    |.       |                                        |
+    |.       |                                        |
+    |input n |                                        |
+    |        |                                        |
+    +-------------------------------------------------+
+    
 The PoP is signed using the same signing process that is used for bitcoin transactions. The purpose of the nonce is to make it harder to use a stolen PoP. Once the PoP has reached the destination, that PoP is useless since the destination will generate a new nonce for every PoP.
 
 # Proof of Payment, the process
@@ -81,7 +81,7 @@ The PoP is signed using the same signing process that is used for bitcoin transa
         * PaymentRequest.PaymentDetails.merchant_data (in case of a BIP0070 payment)
         * amount
         * label, message or other information from a BIP0021 URL
-1. The wallet identifies the transaction T, if possible. Otherwise asks the user to select among the ones that fit the hints in 1.3.
+1. The wallet identifies the transaction T, if possible. Otherwise asks the user to select among the ones that fit the hints in 1.iii.
 1. The wallet checks that T is on the blockchain, meaning all the inputs are spent.
 1. The wallet creates an unsigned PoP (UPoP) for T, and asks the user to sign it.
 1. The user confirms
