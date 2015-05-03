@@ -13,7 +13,7 @@ want the PoP to be a valid transaction, because it makes creating and
 validating PoPs simpler. So how can we ensure that PoPs never end up
 on the blockchain, or don't cause any big harm if they do?
 
-#### Use a non-existing version (done)
+#### Use a non-existing version (ditched)
 
 Set the 4 version bytes to a version that don't exist for bitcoin
 transactions. For example 88888888. This would work as long as the
@@ -22,7 +22,7 @@ require transaction validation code and Transaction generating code to
 change in order to validate PoPs. This may not be a problem but it
 sure causes friction in adoption.
 
-#### Add output to self (added to spec)
+#### Add output to self (done)
 
 Another approach (as suggested by Magnus Andersson on the Linköping
 Bitcoin Meetup) would be that the wallet add another output to an
