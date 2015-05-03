@@ -54,20 +54,22 @@ tell me what you think. Contact details are at the end of this page.
 A proof of payment for a transaction T, PoP(T), is used to prove that
 one has ownership of the credentials needed to unlock all the inputs
 of T. It has the exact same structure as a bitcoin transaction with
-the same inputs as T and with one OP_RETURN output with 0 value,
+the same inputs as T and in the same order as in T.
+
+There are two outputs in the PoP. One OP_RETURN output with 0 value,
 called the "PoP output":
 
-`OP_RETURN PoP <txid> <nonce>`
+`OP_RETURN <version> <txid> <nonce>`
         
-| Field     | Size [B] | Description                        |
-|-----------|----------|------------------------------------|
-| `PoP`     | `3`      | Literal identifying this as a PoP  |
-| `<txid>`  | `32`     | The transaction to Prove           |
-| `<nonce>` | `5`      | Unsigned integer                   |
+| Field      | Size [B] | Description              |
+|------------|----------|--------------------------|
+| `<version> | `2`      | Version, currently ?     | <? filled in later>
+| `<txid>`   | `32`     | The transaction to Prove |
+| `<nonce>`  | `6`      | Unsigned integer         |
 
-There is also exactly one output chosen by the wallet creating the
+There is also exactly one output, chosen by the wallet creating the
 PoP, called the "change output". That outputs' value must sum up to
-the total value of all inputs. This output is typically a payment to
+the total value of all inputs. This output is typically a "payment" to
 the wallet itself, much like change in a bitcoin transaction. Without
 this output, an attacker could, if T isn't on the blockchain yet,
 relay the PoP on the bitcoin network, effectively giving all the input
@@ -158,7 +160,8 @@ The server needs to validate the PoP and reply with “valid” or
    product/service you deliver (in the video rental case, find the
    transaction among all payments for that specific video).
 1. Check that the inputs of the PoP are exactly the same as in
-   transaction T, and in the same order.
+   transaction T, and in the same order. The ordering requirement is
+   for clarity and simplicity.
 1. Check the signatures of all the inputs, as would be done on a
    normal transaction.
 1. If the signatures are valid, the PoP is valid.
@@ -174,8 +177,8 @@ The server needs to validate the PoP and reply with “valid” or
   transaction that the user didn’t make, resulting in a broken
   service.
 * Someone can steal a PoP and try to use the service hoping to get a
-  matching nonce. Probability per try: 1/(2^40). The server should
-  have mechanism for detecting a brute force attack of this kind, or
+  matching nonce. Probability per try: 1/(2^48). The server should
+  have a mechanism for detecting a brute force attack of this kind, or
   at least slow down the process by delaying the PoP request by some
   100 ms or so.
 * Even if a wallet has no funds it might still be valuable as a
