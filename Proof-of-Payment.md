@@ -91,8 +91,8 @@ An illustration of the PoP data structure is shown below
     |inputs  | outputs                                |
     |        | Value       Script                     |
     +--------------------- ---------------------------+
-    |input 0 | 0           OP_RETURN PoP h(T) <nonce> |
-    |input 1 | sum(inputs) change                     |
+    |input 0 | 0           OP_RETURN PoP h(T) <nonce> | "PoP output"
+    |input 1 | sum(inputs) change                     | "Change output"
     |.       |                                        |
     |.       |                                        |
     |input n |                                        |
@@ -107,21 +107,26 @@ PoP.
 
 # Proof of Payment, the process
 
-1. A proof of payment request is sent from the server to the wallet. The request contains:
+1. A proof of payment request is sent from the server to the
+   wallet. The request contains:
     1. a random nonce
     1. a destination where to send the PoP, for example a https URL
-    1. data hinting the wallet which transaction to create a proof for. For example:
+    1. data hinting the wallet which transaction to create a proof
+       for. For example:
         * txid, if known by the server
-        * PaymentRequest.PaymentDetails.merchant_data (in case of a BIP0070 payment)
+        * PaymentRequest.PaymentDetails.merchant_data (in case of a
+          BIP0070 payment)
         * amount
         * label, message or other information from a BIP0021 URL
-1. The wallet identifies the transaction T, if possible. Otherwise asks the user to select among the ones that fit the hints in 1.iii.
-1. The wallet checks that T is on the blockchain, meaning all the inputs are spent.
-1. The wallet creates an unsigned PoP (UPoP) for T, and asks the user to sign it.
+1. The wallet identifies the transaction T, if possible. Otherwise
+   asks the user to select among the ones that fit the hints in 1.iii.
+1. The wallet creates an unsigned PoP (UPoP) for T, and asks the user
+   to sign it.
 1. The user confirms
 1. The UPoP(T) is signed by the wallet, creating PoP(T).
 1. The PoP is sent to the destination in 1.ii.
-1. The server receiving the PoP validates it and responds with “valid” or “invalid”
+1. The server receiving the PoP validates it and responds with “valid”
+   or “invalid”.
 1. The wallet displays the response in some way to the user.
 
 **Remarks:**
@@ -139,9 +144,11 @@ The server needs to validate the PoP and reply with “valid” or
 “invalid”. That process is outlined below:
 
 1. Check the format of the PoP. It must pass normal transaction
-   checks, except for the inputs being already spent.
-1. Check the output script. It must conform to the OP_RETURN output
-   format outlined above.
+   checks, except that the inputs may already spent.
+1. Check the PoP output. It must conform to the OP_RETURN
+   output format outlined above.
+1. Check that the change output exists and that its value is the sum
+   of the value of all the inputs.
 1. Check that the nonce is the same as the one you requested.
 1. Check that the txid in the output is the transaction you actually
    want proof for. If you don’t know what transaction you want proof
