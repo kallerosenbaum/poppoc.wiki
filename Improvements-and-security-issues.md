@@ -13,7 +13,7 @@ want the PoP to be a valid transaction, because it makes creating and
 validating PoPs simpler. So how can we ensure that PoPs never end up
 on the blockchain, or don't cause any big harm if they do?
 
-#### Use a non-existing version (ditched)
+#### Use a non-existing version (done)
 
 Set the 4 version bytes to a version that don't exist for bitcoin
 transactions. For example 88888888. This would work as long as the
@@ -40,7 +40,7 @@ nothing to miners or the OP_RETURN output.
   when you discover that your funds were transferred to your own
   wallet instead of the merchant.
 
-## Versioning
+## Versioning (done)
 
 To make PoP extendable, some sort of version attribute is
 needed. Martin Lie on the dev-list suggested that we put a version
@@ -62,7 +62,7 @@ the wallet by listening on incoming transactions and in case T' comes
 in, it will replace T with T' in its database. Otherwise there's not
 much we can do about this.
 
-## Remove "PoP" literal from output
+## Remove "PoP" literal from output (done)
 
 Since the PoP is not supposed to travel the bitcoin network, we don't
 necessarily need to identify it with the "PoP" literal. If the server
