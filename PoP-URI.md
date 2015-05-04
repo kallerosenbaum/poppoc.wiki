@@ -4,7 +4,7 @@ In order to make PoP work smoothly, we need some way of transferring
 the PoP request to the client. This can be accomplished in a number of
 ways. Here I will list some options.
 
-## extenting BIP21 (`bitcoin:` scheme)
+## Extenting BIP21 (`bitcoin:` scheme)
 
 Like BIP72, we could extend BIP21 to support PoP requests. For
 example:
