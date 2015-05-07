@@ -25,7 +25,6 @@ differences:
   mailto: URI.
 * A mandatory `n` parameter whose value represents the nonce is a hex
   encoded unsigned integer less than or equal to 0.
-* An optional 
 
 The value of the `p` parameter, as well as all other parameters, must
 be URL-encoded with the UTF-8 character set.
