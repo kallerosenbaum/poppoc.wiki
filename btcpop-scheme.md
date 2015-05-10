@@ -21,9 +21,9 @@ differences:
 
 * The scheme is `btcpop` instead of `bitcoin`
 * The path component, i.e. the address part, is always empty.
-* A mandatory `p` parameter is containing the destination for the
-  PoP. This could be a https: URL, a bluetooth address or even a
-  mailto: URI.
+* A mandatory `p` parameter whose value contains the destination for
+  the PoP. This could for example be a `https:` URL or a `mailto:`
+  URI.
 * A mandatory `n` parameter whose value represents the nonce is a
   Base58 encoded unsigned integer.
 * An optional `r` parameter whose value represents a URL for where to
@@ -43,7 +43,7 @@ All parameters except `p`, `n` and `r` are hints on which transaction
 to create a PoP for.
 
 The extensibility of BIP0021 applies to this scheme as well. For
-example, a `date` parameter or an `toaddr` parameter might be
+example, a `date` parameter or a `toaddr` parameter might be
 useful. `req-*` parameters are also allowed and obey the same rules as
 in BIP21, clients not supporting a `req-*` parameter MUST consider the
 URI invalid.
