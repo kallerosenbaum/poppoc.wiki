@@ -149,22 +149,22 @@ The server needs to validate the PoP and reply with “valid” or
 “invalid”. That process is outlined below:
 
 1. Check the format of the PoP. It must pass normal transaction
-   checks, except that the inputs may already spent.
+   checks, except that the inputs may already be spent.
 1. Check the PoP output. It must conform to the OP_RETURN
    output format outlined above.
 1. Check that the change output exists and that its value is the sum
    of the value of all the inputs.
 1. Check that the nonce is the same as the one you requested.
-1. Check that the txid in the PoP output is the transaction you
-   actually want proof for. If you don’t know what transaction you
-   want proof for, check that the transaction actually pays for the
-   product/service you deliver (in the video rental case, find the
-   transaction among all payments for that specific video).
 1. Check that the inputs of the PoP are exactly the same as in
    transaction T, and in the same order. The ordering requirement is
    for clarity and simplicity.
 1. Check the signatures of all the inputs, as would be done on a
    normal transaction.
+1. Check that the txid in the PoP output is the transaction you
+   actually want proof for. If you don’t know what transaction you
+   want proof for, check that the transaction actually pays for the
+   product/service you deliver (in the video rental case, find the
+   transaction among all payments for that specific video).
 1. If the signatures are valid, the PoP is valid.
 
 # Security issues

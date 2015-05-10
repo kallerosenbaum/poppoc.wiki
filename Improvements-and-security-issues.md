@@ -50,7 +50,17 @@ bytes. I think versioning is a good thing and I don't think we should
 reduce the size of the nonce. I think we should consider removing the
 PoP literal (see below) altogether to make room for a 2 byte version
 and make the nonce one byte bigger.
- 
+
+## Do transaction checks later in validation (done)
+
+I currently check that the transaction provided in the PoP pays for
+the correct service before checking inputs and signatures. This should
+be done after signature checking.
+
+This is because one could get information on what transactions pays
+for which services by simply sending unsigned (or erroneously signed)
+PoPs with a transaction id we're interested in.
+
 ## Transaction malleability
 
 A wallet creates a transaction T and publishes on the network, the
