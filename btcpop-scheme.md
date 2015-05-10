@@ -80,10 +80,13 @@ The interpretation of extension parameters, both optional and req-*
 parameters is undefined in this specification.
 
 After filtering, the resulting transaction set is displayed to the
-user who selects one of them to prove. If the filtered set is empty,
-no transaction fits the hints and a message about that is presented to
-the user. If the filtered set contains exactly one transaction, which
-is preferable, that transaction can be automatically selected.
+user who selects one of them to prove. An implementation could also
+automatically select a transaction in the filtered set, but
+there must still be a way for the user to select freely among the
+matching transactions. If the filtered set is empty, no transaction
+fits the hints and a message about that is presented to the user. If
+the filtered set contains exactly one transaction, which is
+preferable, that transaction can be automatically selected.
 
 ### PoP destination `p`
 
