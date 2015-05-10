@@ -20,29 +20,33 @@ The specification is the same as BIP0021, with the following
 differences:
 
 * The scheme is `btcpop` instead of `bitcoin`
+* The path component, i.e. the address part, is always empty.
 * A mandatory `p` parameter is containing the destination for the
   PoP. This could be a https: URL, a bluetooth address or even a
   mailto: URI.
 * A mandatory `n` parameter whose value represents the nonce is a 
   Base58 encoded unsigned integer.
+* An optional `r` parameter whose value represents a URL for where
+  to get a PopRequest.
 * An optional `txid` parameter containing the Base58 encoded hash of 
   the transaction to prove.
 
-The value of the `p` parameter, as well as all other parameters, must
-be URL-encoded with the UTF-8 character set.
+Just as in BIP0021, elements of the query component may contain characters outside the valid range. These must first be encoded according to UTF-8, and then each octet of the corresponding UTF-8 sequence must be percent-encoded as described in RFC 3986. 
 
-All parameters except `p` and `n` are hints to the wallet on which
+If the `r` parameter is present and its value not empty, then the `p` and `n`
+parameters are optional.
+
+All parameters except `p`, `n` and `r` are hints on which
 transaction to create a PoP for.
 
 The extensibility of BIP0021 applies to this scheme as well. For
 example, a `date` parameter or an `toaddr` parameter might be
-useful. `req-*` parameters are also allowed and have obey the same rules as in BIP21, clients not supporting a `req-*` parameter MUST consider the URI invalid. 
+useful. `req-*` parameters are also allowed and obey the same rules as in BIP21, clients not supporting a `req-*` parameter MUST consider the URI invalid. 
 
 ### Keep URIs short
 
 Implementors SHOULD keep the URIs as short as possible. This is because it makes
-QR decoding more stable. A camera with a scratched lens will have troubles scanning
-huge QR codes. This is why `txid` parameter is encoded in Base58 instead of the classic hex encoded string. We get away with 44 characters instead of 64. Also, the `nonce` parameter is Base58 encoded for the same reason.
+QR decoding more stable. A camera with a scratched lens or low resolution may run into problems scanning huge QR codes. This is why `txid` parameter is encoded in Base58 instead of the classic hex encoded string. We get away with 44 characters instead of 64. Also, the `nonce` parameter is Base58 encoded for the same reason.
 
 ## Interpretation
 
@@ -69,3 +73,26 @@ filtered set is empty, no transaction fits the hints and a message
 about that is presented to the user. If the filtered set contains
 exactly one transaction, which is preferable, that transaction can be automatically
 selected.
+
+### PoP destination `p`
+
+The `p` parameter value is the destination where to send the signed PoP to. This destination is typically a `https:` URL or a `http:` URL, but it could be any type of URI, for example `mailto:`. Implementations MUST support the `http:` and `https:` schemes. To keep `btcpop:` URIs short, users SHOULD not make their destination parameter unneccesarily long.
+
+### PopRequest URL `r`
+
+The `r` parameter value is a URL where to fetch a PopRequest as defined in SPEC_FOR_BIP0070_EXTENSION. If present, and the software implementing this scheme supports SPEC_FOR_BIP0070_EXTENSION, all other parameters in this URI is ignored and a PopRequest is retrieved from the URL specified by the `r` parameter.
+
+## Examples
+
+Send PoP for transaction with label "video 42923" to `https://www.example.com/pop/352`, using nonce 201034798685579:
+
+    btcpop:?p=https://www.example.com/pop/352&n=2a3qukR1t&label=video 42923
+
+Send PoP through mail using `mailto:pop@example.com?subject=pop444`, amount is 13370000 satoshis, nonce is 66837073551048:
+
+    btcpop:?p=mailto:pop@example.com%3Fsubject%3Dpop444&n=XGhQKP43&amount=0.1337
+
+Send PoP for transaction with id cca7507897abc89628f450e8b1e0c6fca4ec3f7b34cccf55f3f531c659ff4d79 to pizza place at http://pizza.example.com/pop/laszlo111 using nonce 60994432923222
+
+    btcpop:?p=http://pizza.example.com/pop/laszlo111&n=UdDnAxwf&txid=Emt9MPvt1joznqHy5eEHkNtcuQuYWXzYJBQZN6BJm6NL
+    
