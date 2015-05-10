@@ -96,3 +96,11 @@ Send PoP for transaction with id cca7507897abc89628f450e8b1e0c6fca4ec3f7b34cccf5
 
     btcpop:?p=http://pizza.example.com/pop/laszlo111&n=UdDnAxwf&txid=Emt9MPvt1joznqHy5eEHkNtcuQuYWXzYJBQZN6BJm6NL
     
+Use SPEC_FOR_BIP0070_EXTENSION to get the PopRequest
+
+    btcpop:?r=https://www.example.com/pr/353
+    
+Use SPEC_FOR_BIP0070_EXTENSION to get the PopRequest, but keep it backwards compatible with clients not
+implementing SPEC_FOR_BIP0070_EXTENSION
+
+    btcpop:?r=https://www.example.com/pr/353&p=https://www.example.com/pop/353&n=28a4Hs8RJ&label=video 42923
