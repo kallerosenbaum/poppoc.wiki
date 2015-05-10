@@ -37,9 +37,26 @@ nothing to miners or the OP_RETURN output.
   included first because of that.
 * Even if the PoP ends up on the blockchain the value would be
   transferred to the wallet again. No harm done, apart from a slight
-  when you discover that your funds were transferred to your own
-  wallet instead of the merchant.
+  WTF moment when you discover that your funds were transferred to
+  your own wallet instead of the merchant.
 
+#### Add outputs from T
+
+The pay-to-self solution above have a weakness: It's harmful to the
+merchant if the original payment gets double spent.
+
+Instead of adding output to self, what if we add all the outputs of
+the orignal payment exactly as is and put all the fees of that
+transaction on the first of those outputs?
+
+* The incentives for miners to include the PoP in a block is probably
+  slightly less than in the pay-to-self case because the output list
+  of the orignal transaction is probably bigger (more bytes) than a
+  single pay-to-self output.
+* If the PoP ends up on the blockchain, then the merchant still gets
+  its money.
+
+  
 ## Versioning (done)
 
 To make PoP extendable, some sort of version attribute is
