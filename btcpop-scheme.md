@@ -46,7 +46,7 @@ useful. `req-*` parameters are also allowed and obey the same rules as in BIP21,
 ### Keep URIs short
 
 Implementors SHOULD keep the URIs as short as possible. This is because it makes
-QR decoding more stable. A camera with a scratched lens or low resolution may run into problems scanning huge QR codes. This is why `txid` parameter is encoded in Base58 instead of the classic hex encoded string. We get away with 44 characters instead of 64. Also, the `nonce` parameter is Base58 encoded for the same reason.
+QR decoding more stable. A camera with a scratched lens or low resolution may run into problems scanning huge QR codes. This is why the `txid` parameter is encoded in Base58 instead of the classic hex encoded string. We get away with 44 characters instead of 64. Also, the `nonce` parameter is Base58 encoded for the same reason.
 
 ## Interpretation
 
@@ -88,9 +88,9 @@ Send PoP for transaction with label "video 42923" to `https://www.example.com/po
 
     btcpop:?p=https://www.example.com/pop/352&n=2a3qukR1t&label=video 42923
 
-Send PoP through mail using `mailto:pop@example.com?subject=pop444`, amount is 13370000 satoshis, nonce is 66837073551048:
+Send PoP through mail using `mailto:pop@example.com?subject=pop444`, amount is 13370000 satoshis, nonce is 66837073551048. Note that the `?` before `subject` is ok according to RFC3986, since the query part starts from the first `?`:
 
-    btcpop:?p=mailto:pop@example.com%3Fsubject%3Dpop444&n=XGhQKP43&amount=0.1337
+    btcpop:?p=mailto:pop@example.com?subject%3Dpop444&n=XGhQKP43&amount=0.1337
 
 Send PoP for transaction with id cca7507897abc89628f450e8b1e0c6fca4ec3f7b34cccf55f3f531c659ff4d79 to pizza place at http://pizza.example.com/pop/laszlo111 using nonce 60994432923222
 
