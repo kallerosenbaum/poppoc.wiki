@@ -27,7 +27,7 @@ differences:
 * A mandatory `n` parameter whose value represents the nonce is a
   Base58 encoded unsigned integer.
 * An optional `r` parameter whose value represents a URL for where to
-  get a PopRequest.
+  get a PopRequest as defined in SPEC_FOR_BIP0070_EXTENSION.
 * An optional `txid` parameter containing the Base58 encoded hash of
   the transaction to prove.
 
