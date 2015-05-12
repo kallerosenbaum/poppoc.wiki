@@ -92,10 +92,18 @@ preferable, that transaction can be automatically selected.
 
 The `p` parameter value is the destination where to send the signed
 PoP to. This destination is typically a `https:` URL or a `http:` URL,
-but it could be any type of URI, for example
-`mailto:`. Implementations MUST support the `http:` and `https:`
-schemes. To keep `btcpop:` URIs short, users SHOULD not make their
-destination parameter unneccesarily long.
+but it could be any type of URI, for example `mailto:`. To keep
+`btcpop:` URIs short, users SHOULD not make their `p` parameter
+unneccesarily long.
+
+#### `http:` and `https:` URLs
+
+Wallet implementations MUST support the `http:` and `https:` schemes
+in which case `POST` method must be used. The content type of the POST
+request MUST be set to
+
+    Content-Type: application/bitcoin-pop
+    Content-Transfer-Encoding: binary
 
 ### PopRequest URL `r`
 
