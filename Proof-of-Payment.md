@@ -54,60 +54,62 @@ tell me what you think. Contact details are at the end of this page.
 A proof of payment for a transaction T, PoP(T), is used to prove that
 one has ownership of the credentials needed to unlock all the inputs
 of T. It has the exact same structure as a bitcoin transaction with
-the same inputs as T and in the same order as in T.
-
-There are two outputs in the PoP. One OP_RETURN output with 0 value,
-called the "PoP output":
+the same inputs and outputs as T and in the same order as in T. There
+is also one OP_RETURN output with 0 value inserted at index 0. This
+output must have the following format:
 
 `OP_RETURN <version> <txid> <nonce>`
         
 | Field       | Size [B] | Description              |
 |-------------|----------|--------------------------|
-| `<version>` | `2`      | Version, currently ?     | <? filled in later>
+| `<version>` | `2`      | Version, currently 1     |
 | `<txid>`    | `32`     | The transaction to Prove |
 | `<nonce>`   | `6`      | Unsigned integer         |
 
-There is also exactly one output, chosen by the wallet creating the
-PoP, called the "change output". That outputs' value must sum up to
-the total value of all inputs. This output is typically a "payment" to
-the wallet itself, much like change in a bitcoin transaction. Without
-this output, an attacker could, if T isn't on the blockchain yet,
-relay the PoP on the bitcoin network, effectively giving all the input
-value to miners.
+If the outputs of T contains an OP_RETURN output, that output  must
+not be included in the PoP. There can only be one OP_RETURN output in
+a transaction. The value of that OP_RETURN output is instead added to
+the first non-zero amount output.
 
-An illustration of the PoP data structure is shown below
+An illustration of the PoP data structure and its original payment is
+shown below.
 
-     T                                                
-    +-------------------------+                       
-    |inputs     |    outputs  |                       
-    |           |             |                       
-    +-------------------------+                       
-    |input 0    |    output 0 |                       
-    |input 1    |    output 1 |                       
-    |.          |    .        |                       
-    |.          |    .        |                       
-    |input n    |    output m |                       
-    |           |             |                       
-    +-------------------------+                       
-                                                      
-     PoP(T)                                           
-    +-------------------------------------------------+
-    |inputs  | outputs                                |
-    |        | Value       Script                     |
-    +--------------------- ---------------------------+
-    |input 0 | 0           OP_RETURN PoP h(T) <nonce> | "PoP output"
-    |input 1 | sum(inputs) change                     | "Change output"
-    |.       |                                        |
-    |.       |                                        |
-    |input n |                                        |
-    |        |                                        |
-    +-------------------------------------------------+
+     T
+    +----------------------------------------------+
+    |inputs  | outputs                             |
+    |        | Value   Script                      |
+    +----------------------------------------------+
+    |input 0 |     0   pay to A                    |
+    |input 1 |     2   OP_RETURN <some data>       |
+    |.       |     1   pay to B                    |
+    |.       |     4   pay to C                    |
+    |input n |                                     |
+    |        |                                     |
+    +----------------------------------------------+
+
+     PoP(T)
+    +-----------------------------------------------------+
+    |inputs  | outputs                                    |
+    |        | Value   Script                             |
+    +-----------------------------------------------------+
+    |input 0 |     0   OP_RETURN <version> <txid> <nonce> |
+    |input 1 |     0   pay to A                           |
+    |.       |     3   pay to B                           |
+    |.       |     4   pay to C                           |
+    |input n |                                            |
+    |        |                                            |
+    +-----------------------------------------------------+
 
 The PoP is signed using the same signing process that is used for
 bitcoin transactions. The purpose of the nonce is to make it harder to
-use a stolen PoP. Once the PoP has reached the destination, that PoP
-is useless since the destination will generate a new nonce for every
-PoP.
+use a stolen PoP; Once the PoP has reached the destination, that PoP
+is useless since the server will generate a new nonce for every PoP.
+
+The reason to include all the outputs of T in the outputs of the PoP
+is that if the PoP, accidently or maliciously, enters the bitcoin p2p
+network, it would have the same effect as a double spend attempt. If
+that double spend ends up on the blockchain it will not alter the
+payments of T.
 
 # Proof of Payment, the process
 
@@ -135,11 +137,9 @@ PoP.
 
 **Remarks:**
 
-* The method of transferring the PoP request at step 1 is not very
-  well thought through, but I think we should create a new `btcpop:` scheme.
-  For example read a URI, representing a PoP request, using QR
-  code or NFC. A more advanced approach would be to extend BIP0070. I've
-  written a [small piece here](PoP URI) on the subject.
+* The method of transferring the PoP request at step 1 is not
+  specified here. Instead that is specified in separate
+  specifications. See [btcpop scheme](btcpop scheme).
 * The nonce must be randomly generated by the server for every new PoP
   request.
 
@@ -150,10 +150,13 @@ The server needs to validate the PoP and reply with “valid” or
 
 1. Check the format of the PoP. It must pass normal transaction
    checks, except that the inputs may already be spent.
-1. Check the PoP output. It must conform to the OP_RETURN
+1. Check the PoP output at index 0. It must conform to the OP_RETURN
    output format outlined above.
-1. Check that the change output exists and that its value is the sum
-   of the value of all the inputs.
+1. Check that the rest of the outputs exactly corresponds to the
+   outputs of T and that they appear in the same order as in T. An
+   exception to this is that any OP_RETURN outputs of T must not be
+   included in the PoP. All output value from the OP_RETURN must
+   instead be added to the first non-zero value output of the PoP.
 1. Check that the nonce is the same as the one you requested.
 1. Check that the inputs of the PoP are exactly the same as in
    transaction T, and in the same order. The ordering requirement is
@@ -195,7 +198,7 @@ possibly also extending BIP0070 to support PoPs.
 * Figure out how to make use of, and extend, BIP0070 for the purpose
   of PoPs
 * Define an extension for BIP0021 to support PoP requests (something
-  along the lines of BIP0072)
+  along the lines of BIP0072) ([done](btcpop scheme))
 * Implement a proof-of-concept ([done](http://www.rosenbaum.se:8080))
 * Possibly propose BIPs for the different parts.
 

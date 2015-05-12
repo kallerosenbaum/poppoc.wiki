@@ -19,10 +19,10 @@ Set the 4 version bytes to a version that don't exist for bitcoin
 transactions. For example 88888888. This would work as long as the
 non-existing version is non-existing. A solution like this would
 require transaction validation code and Transaction generating code to
-change in order to validate PoPs. This may not be a problem but it
-sure causes friction in adoption.
+change in order to validate PoPs. This may not be big a problem, but
+it most likely causes friction in adoption.
 
-#### Add output to self (done)
+#### Add output to self (ditched)
 
 Another approach (as suggested by Magnus Andersson on the Linköping
 Bitcoin Meetup) would be that the wallet add another output to an
@@ -36,18 +36,20 @@ nothing to miners or the OP_RETURN output.
   transaction have probably reached the network first, and would be
   included first because of that.
 * Even if the PoP ends up on the blockchain the value would be
-  transferred to the wallet again. No harm done, apart from a slight
-  WTF moment when you discover that your funds were transferred to
-  your own wallet instead of the merchant.
+  transferred to the wallet again. No harm done for the payer, apart
+  from a slight WTF moment when you discover that your funds were
+  transferred to your own wallet instead of the merchant. Big harm to
+  the merchant who may already have delivered the goods/service. They
+  will have to sort it out manually.
 
-#### Add outputs from T
+#### Add outputs from T (done)
 
 The pay-to-self solution above have a weakness: It's harmful to the
 merchant if the original payment gets double spent.
 
 Instead of adding output to self, what if we add all the outputs of
 the orignal payment exactly as is and put all the fees of that
-transaction on the first of those outputs?
+transaction on the first non-zero output of those outputs?
 
 * The incentives for miners to include the PoP in a block is probably
   slightly less than in the pay-to-self case because the output list
@@ -56,7 +58,15 @@ transaction on the first of those outputs?
 * If the PoP ends up on the blockchain, then the merchant still gets
   its money.
 
-  
+A problem with this approach is if the original outputs contains an
+OP_RETURN output. Only one OP_RETURN is allowed, so the OP_RETURN from
+the original transaction has to go. That output is deleted and its
+value is added to the first of the rest of the ouputs.
+
+Another drawback here is that the PoP gets bloated with data that's
+not really used. It makes the transaction bigger, but it will probably
+not be noticable with respect to latency.
+
 ## Versioning (done)
 
 To make PoP extendable, some sort of version attribute is
@@ -87,7 +97,7 @@ and tries to use it to access the merchants' services it won't work,
 because the merchant want proof for T', not T. This can be avoided by
 the wallet by listening on incoming transactions and in case T' comes
 in, it will replace T with T' in its database. Otherwise there's not
-much we can do about this.
+much we can do about this, or is there?
 
 ## Remove "PoP" literal from output (done)
 
