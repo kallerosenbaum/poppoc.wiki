@@ -156,7 +156,7 @@ The server needs to validate the PoP and reply with “valid” or
    outputs of T and that they appear in the same order as in T. An
    exception to this is that any OP_RETURN outputs of T must not be
    included in the PoP. All output value from the OP_RETURN must
-   instead be added to the first non-zero value output of the PoP.
+   instead be set on to the output at index 0 of the PoP.
 1. Check that the nonce is the same as the one you requested.
 1. Check that the inputs of the PoP are exactly the same as in
    transaction T, and in the same order. The ordering requirement is
