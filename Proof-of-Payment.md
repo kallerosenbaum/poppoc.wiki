@@ -69,7 +69,7 @@ output must have the following format:
 If the outputs of T contains an OP_RETURN output, that output  must
 not be included in the PoP. There can only be one OP_RETURN output in
 a transaction. The value of that OP_RETURN output is instead added to
-the first non-zero amount output.
+the output at index 0.
 
 An illustration of the PoP data structure and its original payment is
 shown below.
@@ -92,9 +92,9 @@ shown below.
     |inputs  | outputs                                    |
     |        | Value   Script                             |
     +-----------------------------------------------------+
-    |input 0 |     0   OP_RETURN <version> <txid> <nonce> |
+    |input 0 |     2   OP_RETURN <version> <txid> <nonce> |
     |input 1 |     0   pay to A                           |
-    |.       |     3   pay to B                           |
+    |.       |     1   pay to B                           |
     |.       |     4   pay to C                           |
     |input n |                                            |
     |        |                                            |

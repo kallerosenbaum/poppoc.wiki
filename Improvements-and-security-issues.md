@@ -61,7 +61,7 @@ transaction on the first non-zero output of those outputs?
 A problem with this approach is if the original outputs contains an
 OP_RETURN output. Only one OP_RETURN is allowed, so the OP_RETURN from
 the original transaction has to go. That output is deleted and its
-value is added to the first of the rest of the ouputs.
+value is instead added to the PoP OP_RETURN output.
 
 Another drawback here is that the PoP gets bloated with data that's
 not really used. It makes the transaction bigger, but it will probably
@@ -97,7 +97,7 @@ and tries to use it to access the merchants' services it won't work,
 because the merchant want proof for T', not T. This can be avoided by
 the wallet by listening on incoming transactions and in case T' comes
 in, it will replace T with T' in its database. Otherwise there's not
-much we can do about this, or is there?
+qmuch we can do about this, or is there?
 
 ## Remove "PoP" literal from output (done)
 
