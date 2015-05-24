@@ -26,8 +26,6 @@ differences:
   URI.
 * A mandatory `n` parameter whose value represents the nonce is a
   Base58 encoded unsigned integer.
-* An optional `r` parameter whose value represents a URL for where to
-  get a PopRequest as defined in SPEC_FOR_BIP0070_EXTENSION.
 * An optional `txid` parameter containing the Base58 encoded hash of
   the transaction to prove.
 
@@ -36,11 +34,8 @@ characters outside the valid range. These must first be encoded
 according to UTF-8, and then each octet of the corresponding UTF-8
 sequence must be percent-encoded as described in RFC 3986.
 
-If the `r` parameter is present and its value not empty, then the `p`
-and `n` parameters are optional.
-
-All parameters except `p`, `n` and `r` are hints on which transaction
-to create a PoP for.
+All parameters except `p` and `n` are hints on which transaction to
+create a PoP for.
 
 The extensibility of BIP0021 applies to this scheme as well. For
 example, a `date` parameter or a `toaddr` parameter might be
@@ -105,14 +100,6 @@ request MUST be set to
     Content-Type: application/bitcoin-pop
     Content-Transfer-Encoding: binary
 
-### PopRequest URL `r`
-
-The `r` parameter value is a URL where to fetch a PopRequest as
-defined in SPEC_FOR_BIP0070_EXTENSION. If present, and the software
-implementing this scheme supports SPEC_FOR_BIP0070_EXTENSION, all
-other parameters in this URI is ignored and a PopRequest is retrieved
-from the URL specified by the `r` parameter.
-
 ## Examples
 
 Send PoP for transaction with label "video 42923" to
@@ -133,13 +120,3 @@ pizza place at http://pizza.example.com/pop/laszlo111 using nonce
 60994432923222
 
     btcpop:?p=http://pizza.example.com/pop/laszlo111&n=UdDnAxwf&txid=Emt9MPvt1joznqHy5eEHkNtcuQuYWXzYJBQZN6BJm6NL
-    
-Use SPEC_FOR_BIP0070_EXTENSION to get the PopRequest
-
-    btcpop:?r=https://www.example.com/pr/353
-    
-Use SPEC_FOR_BIP0070_EXTENSION to get the PopRequest, but keep it
-backwards compatible with clients not implementing
-SPEC_FOR_BIP0070_EXTENSION
-
-    btcpop:?r=https://www.example.com/pr/353&p=https://www.example.com/pop/353&n=28a4Hs8RJ&label=video 42923
