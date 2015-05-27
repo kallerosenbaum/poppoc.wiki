@@ -80,7 +80,7 @@ An illustration of the PoP data structure and its original payment is shown belo
  |inputs       | outputs                                    |
  |       Value | Value   Script                             |
  +----------------------------------------------------------+
- |input0 1     |     3   OP_RETURN &lt;version> &lt;txid> &lt;nonce> |
+ |input0 1     |     3   OP_RETURN <version> <txid> <nonce> |
  |input1 3     |     0   pay to A                           |
  |input2 4     |     1   pay to B                           |
  |             |     4   pay to C                           |
