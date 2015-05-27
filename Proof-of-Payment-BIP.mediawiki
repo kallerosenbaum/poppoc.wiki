@@ -70,7 +70,7 @@ An illustration of the PoP data structure and its original payment is shown belo
  |       Value | Value   Script                 |
  +----------------------------------------------+
  |input0 1     |     0   pay to A               |
- |input1 3     |     2   OP_RETURN &lt;some data>  |
+ |input1 3     |     2   OP_RETURN <some data>  |
  |input2 4     |     1   pay to B               |
  |             |     4   pay to C               |
  +----------------------------------------------+
