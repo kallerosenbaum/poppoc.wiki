@@ -1,10 +1,10 @@
 <pre>
-  BIP: &lt;BIP number>
+  BIP: <BIP number>
   Title: Proof of Payment
   Author: Kalle Rosenbaum <kalle@rosenbaum.se>
   Status: Draft
   Type: Process
-  Created: &lt;date created on, in ISO 8601 (yyyy-mm-dd) format>
+  Created: <date created on, in ISO 8601 (yyyy-mm-dd) format>
 </pre>
 
 == Abstract ==
