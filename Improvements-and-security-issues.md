@@ -119,3 +119,21 @@ actually a proof that I own enough credentials so that I could have
 made a certain transaction. Any suggestions here are welcome. Maybe
 I'll announce a naming competition on Reddit with BTC and glory to the
 winner.
+
+## Change nonce to a byte array (done)
+
+The nonce was an unsigned integer. That caused difficulties in the
+implementations on how to encode the the nonce in the different parts
+of the system, mostly related to big vs little endian
+endcoding. Insted i suggest that we switch to representing the nonce
+as a sequence of bytes. It's much more clear for the implementor how
+to interpret the nonce and its also easier to implement, because we
+don't have to convert to and from an integer representation.
+
+## Change the version to little endian (done)
+
+Most numeric values in bitcoin are encoded in little endian, therefore
+it's relevant to switch to little endian for the version number. So
+instead of writing 0x00 0x01 in the version bytes, we write 0x01 0x00
+to represent version 1.
+
