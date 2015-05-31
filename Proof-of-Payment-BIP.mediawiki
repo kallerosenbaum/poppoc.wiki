@@ -52,11 +52,11 @@ A proof of payment for a transaction T, here called PoP(T), is used to prove tha
 {|        
 ! Field        !! Size [B] !! Description
 |-
-| &lt;version> || 2        || Version, currently 1
+| &lt;version> || 2        || Version, little endian, currently 0x01 0x00
 |-
 | &lt;txid>    || 32       || The transaction to Prove
 |-
-| &lt;nonce>   || 6        || Unsigned integer
+| &lt;nonce>   || 6        || Random data
 |}
 
 The value of the pop output is set to the same value as the transaction fee of T. Also, if the outputs of T contains an OP_RETURN output, that output must not be included in the PoP because there can only be one OP_RETURN output in a transaction. The value of that OP_RETURN output is instead added to the pop output.
@@ -130,8 +130,6 @@ The server needs to validate the PoP and reply with “valid” or “invalid”
 #  Check the signatures of all the inputs, as would be done on a normal transaction.
 #  Check that the txid in the PoP output is the transaction you actually want proof for. If you don’t know what transaction you want proof for, check that the transaction actually pays for the product/service you deliver (in the video rental case, find the transaction among all payments for that specific video).
 #  If the signatures are valid, the PoP is valid.
-
-== Rationale ==
 
 == Security considerations ==
 
