@@ -47,7 +47,7 @@ If the script type is P2SH, any satisfying script should do, just like for a pay
 
 A proof of payment for a transaction T, here called PoP(T), is used to prove that one has ownership of the credentials needed to unlock all the inputs of T. It has the exact same structure as a bitcoin transaction with the same inputs and outputs as T and in the same order as in T. There is also one OP_RETURN output inserted at index 0, here called the pop output. This output must have the following format:
 
- `OP_RETURN <version> <txid> <nonce>`
+ OP_RETURN <version> <txid> <nonce>
 
 {|        
 ! Field        !! Size [B] !! Description
