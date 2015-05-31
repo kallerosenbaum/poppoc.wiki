@@ -92,7 +92,7 @@ preferable, that transaction can be automatically selected.
 
 As a fallback, there must also be a way for the user to select any
 transaction from the wallet regardless of the transaction hints. This
-can be useful if the metadata of the wallet lost, possibly due to a
+can be useful if the metadata of the wallet is lost, possibly due to a
 restore from backup.
 
 === PoP destination <tt>p</tt> ===
@@ -137,13 +137,15 @@ using nonce <tt>0xfc 0xcc 0x2c 0x35 0xf0 0xb8</tt>
 
 == Reference implementation ==
 
-* poppoc github
-* mycelium fork github
-* Demo site
+[https://github.com/kallerosenbaum/poppoc poppoc on GitHub]
+
+[https://github.com/kallerosenbaum/wallet Mycelium fork on GitHub]
 
 == References ==
 
-* BIP70
-* BIP21
-* BIP for PoP
-* RFC3986
+[https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki BIP21]: 
+
+[[Proof of Payment BIP]]
+
+[https://www.ietf.org/rfc/rfc3986.txt RFC3986]: Uniform Resource Identifier (URI): Generic Syntax
+

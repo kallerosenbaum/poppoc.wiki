@@ -142,12 +142,14 @@ The first two issues are the same as for traditional bitcoin payments. They coul
 
 == Reference implementation ==
 
-poppoc github
-mycelium fork github
-Demo site
+[https://github.com/kallerosenbaum/poppoc poppoc on GitHub]
+
+[https://github.com/kallerosenbaum/wallet Mycelium fork on GitHub]
 
 == References ==
 
-BIP70
-BIP21
-btcpop URI scheme
+[https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki BIP0021]: URI Scheme
+
+[https://github.com/bitcoin/bips/blob/master/bip-0070.mediawiki BIP0070]: Payment Protocol
+
+[[btcpop scheme BIP]]
