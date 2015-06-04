@@ -22,7 +22,7 @@ There are several scenarios in which it would be useful to prove that you have p
 * A parking lot you pay for monthly and the car authenticates itself using PoP.
 * A lottery where all participants pay to the same address, and the winner is selected among the transactions to that address. You exchange the prize for a PoP for the winning transaction.
 
-With Proof of Payment, these use cases can be achieved without any personal information (no accounts, no e-mails, etc) being involved.
+With Proof of Payment, these use cases can be achieved without any personal information (user name, password, e-mail address, etc) being involved.
 
 == Rationale ==
 
