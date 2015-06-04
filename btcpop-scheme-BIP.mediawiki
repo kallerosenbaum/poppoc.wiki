@@ -14,7 +14,7 @@ process.
 
 == Motivation ==
 
-To make a proof of payment, the party that wants the proof needs to
+To make a Proof of Payment, the party that wants the proof needs to
 transfer a Proof of Payment request to the wallet software of the
 other party. To facilitate that transfer, a new URI scheme
 representing the PoP request is proposed. This URI can then be encoded
@@ -28,7 +28,7 @@ differences:
 * The URI scheme is <tt>btcpop</tt> instead of <tt>bitcoin</tt>
 * The path component, i.e. the address part, is always empty.
 * A mandatory <tt>p</tt> parameter whose value contains the destination for the PoP. This could for example be a <tt>https:</tt> URL or a <tt>mailto:</tt> URI.
-* A mandatory <tt>n</tt> parameter is the nonce, base58 encoded.
+* A mandatory <tt>n</tt> parameter representing the nonce, base58 encoded.
 * An optional <tt>txid</tt> parameter containing the Base58 encoded hash of the transaction to prove.
 
 Just as in BIP0021, elements of the query component may contain
@@ -42,12 +42,12 @@ wallet on which transaction to create a PoP for.
 The extensibility of BIP0021 applies to this scheme as well. For
 example, a <tt>date</tt> parameter or a <tt>toaddr</tt> parameter
 might be useful. <tt>req-*</tt> parameters are also allowed and obey
-the same rules as in BIP21, clients not supporting a <tt>req-*</tt>
+the same rules as in BIP0021, clients not supporting a <tt>req-*</tt>
 parameter must consider the URI invalid.
 
 === Keep URIs short ===
 
-Implementors should keep the URIs as short as possible. This is
+Implementations should keep the URIs as short as possible. This is
 because it makes QR decoding more stable. A camera with a scratched
 lens or low resolution may run into problems scanning huge QR
 codes. This is why the <tt>txid</tt> parameter is encoded in Base58
@@ -78,9 +78,6 @@ following table:
 The <tt>txid</tt> parameter value must match the transaction hash of
 the payment.
 
-The interpretation of extension parameters, both optional and req-*
-parameters is undefined in this specification.
-
 After filtering, the resulting transaction set is displayed to the
 user who selects one of them to prove. An implementation could also
 automatically select a transaction in the filtered set, but
@@ -98,8 +95,8 @@ restore from backup.
 === PoP destination <tt>p</tt> ===
 
 The <tt>p</tt> parameter value is the destination where to send the
-signed PoP to. This destination is typically a <tt>https:</tt> URL or
-a <tt>http:</tt> URL, but it could be any type of URI, for example
+PoP to. This destination is typically a <tt>https:</tt> URL or a
+<tt>http:</tt> URL, but it could be any type of URI, for example
 <tt>mailto:</tt>. To keep <tt>btcpop:</tt> URIs short, users should
 not make their <tt>p</tt> parameter unneccesarily long.
 
@@ -114,7 +111,7 @@ used. The content type of the POST request must be set to
 
 == Examples ==
 
-Send PoP for transaction with label "video 42923" to
+Send PoP for a transaction with label "video 42923" to
 <tt>https://www.example.com/pop/352</tt>, using nonce <tt>0x73 0xd5
 0x1a 0xbb 0xd8 0x9c</tt>:
 
