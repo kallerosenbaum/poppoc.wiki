@@ -67,6 +67,18 @@ Another drawback here is that the PoP gets bloated with data that's
 not really used. It makes the transaction bigger, but it will probably
 not be noticable with respect to latency.
 
+#### Set a high nLockTime
+
+Setting nLockTime to the highest possible block (block 4999999999)
+would prevent the PoP from being included in a block for a really long
+time. This would also require to set the sequence number of at least
+one input to something other than ffffffff. Maybe setting ALL sequence
+numbers to 0.
+
+This solution would significantly simplify the data structure. No
+extra copying of outputs needed. And no fiddling with OP_RETURN from
+the payment transaction.
+
 ## Versioning (done)
 
 To make PoP extendable, some sort of version attribute is
