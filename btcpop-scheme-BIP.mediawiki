@@ -3,7 +3,7 @@
   Title: Proof of Payment URI scheme
   Author: Kalle Rosenbaum <kalle@rosenbaum.se>
   Status: Draft
-  Type: Process
+  Type: Standards Track
   Created: <date created on, in ISO 8601 (yyyy-mm-dd) format>
 </pre>
 
