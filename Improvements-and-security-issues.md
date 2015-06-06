@@ -42,7 +42,7 @@ nothing to miners or the OP_RETURN output.
   the merchant who may already have delivered the goods/service. They
   will have to sort it out manually.
 
-#### Add outputs from T (done)
+#### Add outputs from T (ditched)
 
 The pay-to-self solution above have a weakness: It's harmful to the
 merchant if the original payment gets double spent.
@@ -67,7 +67,7 @@ Another drawback here is that the PoP gets bloated with data that's
 not really used. It makes the transaction bigger, but it will probably
 not be noticable with respect to latency.
 
-#### Set a high nLockTime
+#### Set a high nLockTime (done)
 
 Setting nLockTime to the highest possible block (block 4999999999)
 would prevent the PoP from being included in a block for a really long
