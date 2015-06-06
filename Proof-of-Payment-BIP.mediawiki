@@ -120,6 +120,7 @@ The server needs to validate the PoP and reply with "valid" or "invalid". That p
 
 # Check the format of the PoP. It must pass normal transaction checks, except that the inputs may already be spent.
 # Check the PoP output. It must conform to the OP_RETURN output format outlined above.
+# Check that there is exactly one output.
 # Check that the nonce is the same as the one you requested.
 # Check that the inputs of the PoP are exactly the same as in transaction T, except that the sequence numbers are all 0. The order must also be the same as in T.
 # Check the scripts of all the inputs, as would be done on a normal transaction.
