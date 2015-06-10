@@ -120,8 +120,8 @@ The server needs to validate the PoP and reply with "valid" or "invalid". That p
 
 # Check the format of the PoP. It must pass normal transaction checks, except that the inputs may already be spent.
 # Check that lock_time is 499999999.
-# Check that there is exactly one output and that it conforms to the OP_RETURN output format outlined above.
-# Check that the nonce is the same as the one you requested.
+# Check that there is exactly one output. This output must have value 0 and conform to the OP_RETURN output format outlined above.
+# Check that the nonce is the same as the one requested.
 # Check that the inputs of the PoP are exactly the same as in transaction T, except that the sequence numbers must all be 0. The ordering of the inputs must also be the same as in T.
 # Run the scripts of all the inputs. All scipts must return true.
 # Check that the txid in the PoP output is the transaction you actually want proof for. If you don’t know exactly what transaction you want proof for, check that the transaction actually pays for the product/service you deliver.
