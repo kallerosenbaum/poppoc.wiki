@@ -9,7 +9,7 @@
 
 == Abstract ==
 
-This BIP describes how a wallet can prove to a server that it has the ability to sign a certain transaction.
+This BIP describes a system called Proof of Payment, PoP. It is used to prove that a wallet has the credentials that were used to sign a previously generated transaction. Or simply put, it lets you prove that you have made a payment.
 
 == Motivation ==
 
